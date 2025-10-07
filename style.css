@@ -1,0 +1,291 @@
+/* Убираем стандартные отступы у всех элементов */
+*{
+    margin: 0;
+    padding: 0;
+    /* ширина и высота включают в себя padding и border. */
+    box-sizing: border-box;
+}
+
+/* Стили для тела документа */
+body {
+    font-family: 'Arial' sans-serif;
+    scroll-behavior: smooth;/* Плавная прокрутка при клике по якорям */
+}
+
+/* СТИЛИ ДЛЯ НАВИГАЦИОННОГО МЕНЮ */
+.menu {
+    position: fixed; /* Меню фиксируется вверху при прокрутке */
+    top: 0;
+    width: 100%;  /* На всю ширину экрана */
+    background-color: rgba(255, 255, 255, 0.95); /* Полупрозрачный белый фон */
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between; /* Распределяем элементы по ширине */
+    align-items: center; /* Выравниваем по центру по вертикали */
+    z-index: 1000; /* Убеждаемся, что меню поверх других элементов */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Тень под меню */
+}
+
+.menu h1{
+    color: #333;/* Темно-серый цвет текста */
+    font-size: 24px;
+    transition: tramsform 0.3s ease;
+    cursor: pointer; /* Курсор-указатель при наведении */
+}
+.menu h1:hover{
+    transform: scale(1.1);
+}
+
+.menu ul {
+    display: flex;/* Горизонтальное меню */
+    list-style: none;/* Убираем точки у списка */
+    gap: 30px;/* Расстояние между пунктами меню */
+}
+
+.menu a {
+    display: flex;/* Убираем подчеркивание у ссылок */
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;/* Полужирный шрифт */
+    transition: color 0.3s ease, transform 0.3s ease;/* Плавный переход цвета и масштаба */
+ }
+
+.menu a:hover {
+    color: #667eea; /* Синий цвет при наведении */
+    transform: scale(1.1); /* Увеличение */
+}
+
+
+/* ========== СТИЛИ ДЛЯ ГЛАВНОЙ СЕКЦИИ ========== */
+
+.main-content {
+    height: 100vh;/* Высота на весь экран (100% высоты окна браузера) */
+    display: flex;
+    align-items: center;/* Вертикальное выравнивание по центру */
+    justify-content: space-between;
+    padding: 0 50px;
+    margin-top: 60px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);/* Градиентный фон */
+}
+
+.left-side {
+    max-width: 500px;/* Ограничиваем ширину текстового блока */
+}
+
+.left-side h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.left-side span {
+    color:#667eea; /* Синий цвет для выделения текста */
+}
+
+/* Стили для кнопки */
+button {
+    background:#667eea;
+    color: white;
+    border: none;/* Убираем стандартную рамку */
+    padding: 12px 30px;
+    border-radius: 25px;/* Закругленные углы */
+    font-size: 16px;
+    cursor: pointer; /* Курсор-указатель при наведении */
+    margin: 20px 0;
+    transition: background 0.3s, transform 0.3s ease;/* Плавное изменение фона */
+}
+
+button:hover {
+    background: #5a6fd5; /* Темнее при наведении */
+    transform: scale(1.1); /* Увеличение */
+}
+
+/* Стили для иконок социальных сетей */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;/* Расстояние между иконками */
+}
+
+.social-links a {
+    color: #333;
+    font-size: 1.5rem;
+    transition: color 0.3s, transform 0.3 ease;
+}
+
+.social-links a:hover {
+    color:#667eea;
+    transform: scale(1.1);
+}
+
+/* Стили для фотографии */
+.right-side img{
+    width: 350px;
+    border-radius: 20px;
+    margin-right: 20px ;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* Тень вокруг фото */
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.right-side img:hover{
+    transform: scale(1.1);
+}
+
+/* ========== СТИЛИ ДЛЯ ИНФОРМАЦИОННЫХ СЕКЦИЙ ========== */
+
+.info-section {
+    padding: 100px 0;/* Большие отступы сверху и снизу */
+    min-height: 10vh;/* Минимальная высота - весь экран */
+    display: flex;
+    align-items: center;/* Центрируем содержимое по вертикали */
+}
+
+.container {
+    max-width: 1200px;/* Ограничиваем ширину контента */
+    margin: 0 auto;/* Центрируем контейнер */
+    padding:0 20px; /* Отступы по бокам */
+}
+
+.info-section h2{
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px; /*?*/
+    color:#333;
+}
+
+.info-section p {
+    font-size: 1.1rem;
+    line-height: 1.6;/* Удобочитаемый межстрочный интервал */
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ========== СТИЛИ ДЛЯ СЕТКИ НАВЫКОВ ========== */
+.skills-grid {
+    display: grid;/* Используем CSS Grid для раскладки */
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); /* Автоподбор колонок */
+    gap: 30px; /* Расстояние между карточками */
+    margin-top: 50px;
+}
+
+.skill-item {
+    background-color: white;
+    padding: 30px;
+    border-radius:10px;/* Закругленные углы карточки */
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Легкая тень */
+    transition: tramsform 0.3s;/* Плавная анимация при наведении */
+    cursor: context-menu;
+}
+
+.skill-item:hover {
+    transform:translateY(-5px);/* Поднимаем карточку при наведении */
+}
+
+/* ========== СТИЛИ ДЛЯ СЕТКИ ПРОЕКТОВ ========== */
+.projects-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.project-item {
+    background: white;
+    padding: 30px;
+    border-radius:10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: tramsform 0.3s;
+    cursor:context-menu;
+    text-decoration: none;
+    color: inherit;    
+}
+
+.project-item:hover{
+    transform: scale(1.1);
+}
+
+/* ========== СТИЛИ ДЛЯ СЕКЦИИ КОНТАКТОВ ========== */
+.contact-section{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Красивый градиент */
+    color: white;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.contact-section h2{
+    color: white; /* Белый текст на темном фоне */
+}
+
+.contact-info{
+    margin-top: 30px;
+}
+
+.contact-info p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+/* Настройка стиль скроллбара */
+::-webkit-scrollbar{
+    width: 10px;
+    height: 15px;
+}
+
+::-webkit-scrollbar-track {
+    background:#f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 20px;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #646363;
+}
+
+/* плавная анимация прокрутки */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========== АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ ========== */
+
+@media (max-width: 700px) {
+    .main-content {
+        flex-direction: column; /* Вертикальное расположение блоков */
+        text-align: center;
+        padding: 20px;
+    }
+      .left-side h1 {
+        font-size: 2rem; /* Меньший размер шрифта на мобильных */
+    }
+    
+    .right-side img {
+        width: 100%; /* Фото на всю ширину */
+        max-width: 300px; /* Но не больше 300px */
+        margin-top: 30px;
+    }
+    
+       .menu {
+        padding: 15px 20px;
+        flex-direction: column; /* Вертикальное меню */
+        gap: 15px;
+    }
+    
+     .menu ul {
+        gap: 15px; /* Меньшее расстояние между пунктами */
+    }
+
+    .social-links {
+        display: flex;
+        justify-content: center;
+    }
+
+
+}
